@@ -1,4 +1,6 @@
-# 📦 AI-Driven Supply Chain Forecasting System
+# P.R.O.F.I.T. Predictive Retail Optimization & Forecasting Inventory Tool
+
+## 📦 AI-Driven Supply Chain Forecasting System
 
 ## 📌 Project Overview
 An end-to-end predictive analytics solution designed to optimize inventory management for retail chains. This project utilizes **Facebook Prophet** for handling seasonality in time-series data and **Power BI** for calculating dynamic safety stock levels.
