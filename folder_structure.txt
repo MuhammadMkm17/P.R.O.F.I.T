@@ -1,0 +1,87 @@
+supply-chain-forecasting/
+│
+├── data/
+│   ├── raw/                   # The original Kaggle CSVs (Immutable - never change these)
+│   └── processed/             # The clean data & final predictions CSV (Power BI reads this)
+│
+├── notebooks/                 # Jupyter Notebooks for experimentation
+│   ├── 01_eda_and_cleaning.ipynb
+│   └── 02_forecasting_model.ipynb
+│
+├── src/                       # (Optional) Production-ready Python scripts
+│   ├── __init__.py
+│   ├── preprocessing.py       # Functions to clean data
+│   └── model.py               # Functions to run Prophet/XGBoost
+│
+├── models/                    # Saved binary models (e.g., model.pkl or .json)
+│   └── prophet_model.json
+│
+├── dashboard/                 # Power BI files and assets
+│   ├── inventory_dashboard.pbix
+│   └── screenshots/           # Images of your dashboard (Crucial for README!)
+│       ├── executive_view.png
+│       └── inventory_view.png
+│
+├── .gitignore                 # Tells Git what NOT to upload (e.g., large data files)
+├── requirements.txt           # List of libraries (pandas, fbprophet, etc.)
+└── README.md                  # The project report (The first thing people see)
+
+
+Detailed Breakdown of the Folders
+1. data/
+raw/: Put the file you download from Kaggle here. Treat this as "read-only."
+
+processed/: This is the "Bridge."
+
+Your Python code will save a file called dashboard_input.csv here.
+
+Important: Your Power BI file should point to this specific file in the processed/ folder.
+
+2. notebooks/
+Keep your chaotic testing here. Number them (01_, 02_) so a reviewer knows the order of operations.
+
+01: Loads raw data, checks for missing values, visualizes history.
+
+02: Trains the model, tests accuracy, and saves the final CSV.
+
+3. dashboard/
+.pbix: The actual Power BI file.
+
+screenshots/: GitHub cannot render Power BI files. You must take high-quality screenshots of your dashboard pages and save them here so you can display them in your README.md.
+
+4. models/
+If you train a model that takes 2 hours to run, you save it here. This shows you know how to "persist" models (pickling).
+
+5. .gitignore (Critical Step)
+You generally should not upload large datasets (over 100MB) to GitHub. It will crash or reject the push. Create a file named .gitignore in the root folder and add these lines:
+
+Plaintext
+
+# Ignore data files
+data/raw/*
+data/processed/*
+
+# Keep the folders themselves, just ignore content (optional trick)
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Ignore system files
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+Note: Since this is a portfolio project and the Kaggle dataset might be small, you CAN upload the data if it's under 50MB. If it's larger, use the method above.
+
+How to "Connect" the Project
+Setup: Create the folders manually or use the command line:
+
+Bash
+
+mkdir data data/raw data/processed notebooks models dashboard dashboard/screenshots
+Download: Put your Kaggle data in data/raw/.
+
+Code: In your Python script, set your export path to:
+
+Python
+
+df_final.to_csv('data/processed/forecast_results.csv', index=False)
+Viz: Open Power BI, select "Get Data -> Text/CSV", and navigate to data/processed/forecast_results.csv.
